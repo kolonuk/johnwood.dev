@@ -24,7 +24,7 @@ RUN npm run build && npm run pdf
 # Serve stage: nginx serves the static Astro output; php-fpm handles just
 # /contact.php (mail() -> msmtp -> Gmail SMTP, same relay the original PHP
 # site used, same app password).
-FROM php:8.5-fpm-alpine AS serve
+FROM php:8.6-fpm-alpine AS serve
 
 # hadolint ignore=DL3018
 RUN apk upgrade --no-cache && apk add --no-cache nginx msmtp
